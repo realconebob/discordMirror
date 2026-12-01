@@ -1,4 +1,5 @@
 #!/usr/bin/env -S bash
+set -euo pipefail
 
 # === debUpdate.bash ===
 # Update the debian package archive for the local debs folder

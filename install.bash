@@ -1,4 +1,5 @@
 #!/usr/bin/env -S bash
+set -euo pipefail
 
 # === install.bash ===
 # Installs discordMirror into /opt/, creates a crontab to update the file, and creates a .list so apt can
@@ -6,7 +7,6 @@
 
 OPT_LOC="/opt/discordMirror"
 ENV_LOC="/usr/bin/env"
-
 
 SOMEWHAT_REALDIR="$(realpath "$0")"
 FILENAME="${SOMEWHAT_REALDIR##*/}"
@@ -23,7 +23,7 @@ function runInLocal() {
 
 function checkInstalled() {
     if [ -d "$OPT_LOC" ]; then
-        echo "DiscordMirror is already installed"
+        echo "DiscordMirror is already installed" 1>&2
         return 1
     fi
 
@@ -55,6 +55,7 @@ function installDM() {
         # Install a crontab for the nobody user to occasionally fetch packages
             # TODO: Run a check to make sure that if reinstallation is forced this rule is not duplicated
         (crontab -u nobody -l 2>/dev/null; echo -ne "0 */3 * * * /usr/bin/bash -S bash /opt/discordMirror/cron/cronUpdate.bash\n") | crontab -u nobody - && \
+        (crontab -u nobody -l 2>/dev/null; echo -ne "0 */3 * * * /usr/bin/bash -S bash /opt/discordMirror/cron/cronAppUpdate.bash\n") | crontab -u nobody - && \
         echo "Installed!";
 
     return 0
@@ -64,4 +65,5 @@ runInLocal && \
     checkInstalled && \
     checkRoot && \
     installDM;
+
 exit $?

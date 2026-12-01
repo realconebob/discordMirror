@@ -1,4 +1,5 @@
 #!/usr/bin/env -S bash
+set -euo pipefail
 
 # === debClean.bash ===
 # Clean out the debian package archive
@@ -19,10 +20,6 @@ function runInLocal() {
 }
 
 debClean() {
-    #cd "$DEBS_LOC" && \
-    #    dpkg-scanpackages -m . > "Release" && \
-    #    dpkg-scanpackages -m . | gzip -9c > "Packages.gz"
-
     cd "$DEBS_LOC" && \
         readarray -t ENTRIES <<< "$(ls | sort -)"
     NUM_ENTRIES=(${#ENTRIES[@]})
@@ -30,7 +27,7 @@ debClean() {
     if (( $NUM_ENTRIES > 7 )); then
 	echo "DiscordMirror: Cleaning old deb entries"
         for (( i=0; i < $NUM_ENTRIES - 7; i++ )) do
-            rm -v ${ENTRIES[i]}
+            rm -v "${ENTRIES[i]}"
         done
     fi
 

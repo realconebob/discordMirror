@@ -1,7 +1,8 @@
 #!/usr/bin/env -S bash
+set -euo pipefail
 
 # === updateFeeds.bash ===
-# Originally designed to update rss feeds, now updates deb files. Downloads the latest discord.deb file 
+# Originally designed to update rss feeds, now updates deb files. Downloads the latest discord.deb file
 # and updates the trivial repo in /debs/
 
 
@@ -35,8 +36,8 @@ function asNobody() {
 # Grab feeds & generate index
 runInLocal && \
     asNobody && \
-    bash "$GRABFEEDS_LOC" && \
-    bash "$DEBCLEAN_LOC" && \
-    bash "$DEBUPDATE_LOC";
+    $GRABFEEDS_LOC && \
+    $DEBCLEAN_LOC && \
+    $DEBUPDATE_LOC;
 
 exit $?

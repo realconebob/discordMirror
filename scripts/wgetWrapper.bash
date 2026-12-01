@@ -1,4 +1,5 @@
 #!/usr/bin/env -S bash
+set -euo pipefail
 
 # === wgetWrapper.bash ===
 # Simple wrapper to make using wget in other files easier
@@ -11,7 +12,7 @@ function grabRSS() {
     if [ -x "$LOC_WGETBIN" ]; then
         loc_wget="$LOC_WGETBIN"
     else
-        echo "No system install of wget found. Please install wget"
+        echo "No system install of wget found. Please install wget" 1>&2
         return 1
     fi
 
@@ -29,6 +30,7 @@ function doOpts() {
         return $?
 
     elif (( $# > 1 )); then
+        # TODO: This is spooky. REALLY need to figure out if this is needed
         eval "url=\$$(($#))"
 
         extrasettings=""
@@ -40,7 +42,7 @@ function doOpts() {
         return $?
 
     else
-        echo "Please enter the url to an RSS feed"
+        echo "Please enter the url to an RSS feed" 1>&2
 
     fi
 

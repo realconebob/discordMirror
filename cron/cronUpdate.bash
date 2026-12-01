@@ -1,4 +1,5 @@
 #!/usr/bin/env -S bash
+set -euo pipefail
 
 # === cronUpdate.bash ===
 # Small script that cron will run. This is done because cron assumes the system its running on is always online, which is not always
@@ -35,9 +36,9 @@ function asNobody() {
 
 # Check to see if there's an old timestamp, any timestamp, or if the user is forcing an update
 function checkTimestamp() {
+    retval=0
     if [ -n "$($FINDSTAMP)" ] || [ ! -f $TIMESTAMP_NAME ] || [[ "$1" =~ -[fF] ]]; then
         TSCONTENTS="Discord deb check STATUS on: $(date +'%A, %b %d (%D) @ %T')"
-        retval=0
 
         if ! $UPDATEFEEDS_LOC; then
             TSCONTENTS="${TSCONTENTS/STATUS/FAILURE}"
@@ -46,7 +47,8 @@ function checkTimestamp() {
             TSCONTENTS="${TSCONTENTS/STATUS/SUCCESS}"
         fi
 
-        echo "$TSCONTENTS" | tee -a $TIMESTAMP_NAME
+        echo "$TSCONTENTS" | tee -a $TIMESTAMP_NAME && \
+        tail -n 5 $TIMESTAMP_NAME | tee $TIMESTAMP_NAME 1>/dev/null
     fi
 
     return $((retval))

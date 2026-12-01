@@ -1,4 +1,5 @@
 #!/usr/bin/env -S bash
+set -euo pipefail
 
 # === grabFeeds.bash ===
 # Run wget on each line of the urls file
