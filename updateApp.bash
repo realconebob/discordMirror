@@ -48,7 +48,7 @@ function checkGit() {
     # This makes it so that if you say, copied the repo with an ssh key, pulling will still work
     if [ ! -f "$GITSTUB_LOC" ]; then
         git remote add updater "https://github.com/realconebob/discordMirror.git" && \
-        git fetch --all && \
+        git fetch updater && \
         git branch --set-upstream-to=updater/main && \
         touch "$GITSTUB_LOC"
     fi

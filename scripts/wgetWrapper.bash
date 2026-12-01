@@ -1,5 +1,5 @@
 #!/usr/bin/env -S bash
-set -euo pipefail
+set -eo pipefail
 
 # === wgetWrapper.bash ===
 # Simple wrapper to make using wget in other files easier

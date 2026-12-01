@@ -34,6 +34,10 @@ function asNobody() {
 
 # Check to see if there's an old timestamp, any timestamp, or if the user is forcing an update
 function checkTimestamp() {
+    if [ $# -lt 1 ]; then
+        set -- noop
+    fi
+
     retval=0
     if [ -n "$($FINDSTAMP)" ] || [ ! -f $TIMESTAMP_NAME ] || [[ "$1" =~ -[fF] ]]; then
         TSCONTENTS="Github update check STATUS on: $(date +'%A, %b %d (%D) @ %T')"
